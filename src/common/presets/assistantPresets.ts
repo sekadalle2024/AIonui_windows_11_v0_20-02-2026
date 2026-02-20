@@ -327,4 +327,30 @@ export const ASSISTANT_PRESETS: AssistantPreset[] = [
       'zh-CN': ['列出我的笔记本', '查询笔记本 "Framework Audit" "programme de travail"', '研究 "量子计算进展"', '为我最后的笔记本生成播客'],
     },
   },
+  {
+    id: 'audit-interne',
+    avatar: '🔍',
+    presetAgentType: 'audit-interne',
+    resourceDir: 'assistant/audit-interne',
+    ruleFiles: {
+      'en-US': 'audit-interne.md',
+      'zh-CN': 'audit-interne.zh-CN.md',
+    },
+    skillFiles: {
+      'en-US': 'audit-interne-skills.md',
+      'zh-CN': 'audit-interne-skills.md',
+    },
+    nameI18n: {
+      'en-US': 'Audit Interne LangGraph',
+      'zh-CN': '内部审计 LangGraph',
+    },
+    descriptionI18n: {
+      'en-US': 'Generate structured audit work programs with LangGraph + Gemini Structured Output. 100% valid JSON, customizable columns, CRIPP standards. Microservice architecture with direct table display.',
+      'zh-CN': '使用 LangGraph + Gemini 结构化输出生成审计工作程序。100% 有效 JSON，可自定义列，符合 CRIPP 标准。微服务架构，直接显示表格。',
+    },
+    promptsI18n: {
+      'en-US': ['Generate audit program for cash inventory (20 lines)', 'Create purchase process audit with 15 control points', 'Generate payroll audit program with risk assessment'],
+      'zh-CN': ['生成现金盘点审计程序（20 行）', '创建包含 15 个控制点的采购流程审计', '生成包含风险评估的工资审计程序'],
+    },
+  },
 ];

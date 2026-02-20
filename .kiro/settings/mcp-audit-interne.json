@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "audit-interne": {
+      "command": "node",
+      "args": ["--loader", "ts-node/esm", "src/agents/audit-interne/mcp-server.ts"],
+      "env": {},
+      "disabled": false,
+      "autoApprove": ["execute_audit_program"]
+    }
+  }
+}

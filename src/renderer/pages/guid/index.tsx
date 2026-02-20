@@ -1,6 +1,6 @@
 /**
  * @license
- * Copyright 2025 AionUi (aionui.com)
+ * Copyright 2025 E-audit (e-audit.com)
  * SPDX-License-Identifier: Apache-2.0
  */
 

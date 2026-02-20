@@ -1,6 +1,6 @@
 {
-  "name": "AionUi",
-  "productName": "AionUi",
+  "name": "E-audit",
+  "productName": "E-audit",
   "version": "1.8.14",
   "description": "Transform your command-line AI agent into a modern, efficient AI Chat interface.",
   "main": ".webpack/main",
@@ -38,8 +38,8 @@
   },
   "keywords": [],
   "author": {
-    "name": "AionUi",
-    "email": "service@aionui.com"
+    "name": "E-audit",
+    "email": "service@e-audit.com"
   },
   "license": "Apache-2.0",
   "devDependencies": {

@@ -25,6 +25,7 @@ import CodexChat from './codex/CodexChat';
 import NanobotChat from './nanobot/NanobotChat';
 import OpenClawChat from './openclaw/OpenClawChat';
 import GeminiChat from './gemini/GeminiChat';
+import AuditInterneChat from './audit-interne/AuditInterneChat';
 import AcpModelSelector from '@/renderer/components/AcpModelSelector';
 import GeminiModelSelector from './gemini/GeminiModelSelector';
 import { useGeminiModelSelection } from './gemini/useGeminiModelSelection';
@@ -114,11 +115,14 @@ const GeminiConversationPanel: React.FC<{ conversation: GeminiConversation; slid
   // 使用统一的 Hook 获取预设助手信息 / Use unified hook for preset assistant info
   const { info: presetAssistantInfo } = usePresetAssistantInfo(conversation);
 
+  // Check if this is an audit-interne conversation (microservice architecture)
+  const isAuditInterne = conversation.isPreset && conversation.presetId === 'audit-interne';
+
   const chatLayoutProps = {
     title: conversation.name,
     siderTitle: sliderTitle,
     sider: <ChatSider conversation={conversation} />,
-    headerLeft: <GeminiModelSelector selection={modelSelection} />,
+    headerLeft: isAuditInterne ? null : <GeminiModelSelector selection={modelSelection} />,
     headerExtra: <CronJobManager conversationId={conversation.id} />,
     workspaceEnabled,
     backend: 'gemini' as const,
@@ -130,7 +134,11 @@ const GeminiConversationPanel: React.FC<{ conversation: GeminiConversation; slid
 
   return (
     <ChatLayout {...chatLayoutProps} conversationId={conversation.id}>
-      <GeminiChat conversation_id={conversation.id} workspace={conversation.extra.workspace} modelSelection={modelSelection} />
+      {isAuditInterne ? (
+        <AuditInterneChat conversation_id={conversation.id} workspace={conversation.extra.workspace} />
+      ) : (
+        <GeminiChat conversation_id={conversation.id} workspace={conversation.extra.workspace} modelSelection={modelSelection} />
+      )}
     </ChatLayout>
   );
 };

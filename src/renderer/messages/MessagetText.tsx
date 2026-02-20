@@ -1,6 +1,6 @@
 /**
  * @license
- * Copyright 2025 AionUi (aionui.com)
+ * Copyright 2025 E-audit (e-audit.com)
  * SPDX-License-Identifier: Apache-2.0
  */
 
@@ -17,6 +17,7 @@ import FilePreview from '../components/FilePreview';
 import HorizontalFileList from '../components/HorizontalFileList';
 import MarkdownView from '../components/Markdown';
 import { stripThinkTags, hasThinkTags } from '../utils/thinkTagFilter';
+import UserAvatar from '@/renderer/assets/icons/user-avatar.svg';
 
 const parseFileMarker = (content: string) => {
   const markerIndex = content.indexOf(AIONUI_FILES_MARKER);
@@ -96,7 +97,32 @@ const MessageText: React.FC<{ message: IMessageText }> = ({ message }) => {
 
   return (
     <>
-      <div className={classNames('flex flex-col group', isUserMessage ? 'items-end' : 'items-start')}>
+      <div className={classNames('flex flex-col group w-full', isUserMessage ? 'items-end' : 'items-start')}>
+        {/* Header: Avatar + Name */}
+        <div className='flex items-center gap-8px mb-8px'>
+          {/* Avatar */}
+          <div className='flex-shrink-0 w-24px h-24px'>
+            {isUserMessage ? (
+              <img 
+                src={UserAvatar} 
+                alt='User' 
+                className='w-full h-full'
+              />
+            ) : (
+              <img 
+                src='/logo/logo.jpg' 
+                alt='E-audit' 
+                className='w-full h-full rd-4px object-cover'
+              />
+            )}
+          </div>
+          {/* Name */}
+          <span className='text-sm font-semibold text-t-primary'>
+            {isUserMessage ? 'User' : 'E-audit'}
+          </span>
+        </div>
+
+        {/* Files */}
         {files.length > 0 && (
           <div className={classNames('mt-6px', { 'self-end': isUserMessage })}>
             {files.length === 1 ? (
@@ -112,6 +138,8 @@ const MessageText: React.FC<{ message: IMessageText }> = ({ message }) => {
             )}
           </div>
         )}
+
+        {/* Message content */}
         <div
           className={classNames('rd-8px rd-tr-2px [&>p:first-child]:mt-0px [&>p:last-child]:mb-0px md:max-w-780px', {
             'bg-aou-2 p-8px': isUserMessage,
@@ -126,6 +154,8 @@ const MessageText: React.FC<{ message: IMessageText }> = ({ message }) => {
             <MarkdownView codeStyle={{ marginTop: 4, marginBlock: 4 }}>{data}</MarkdownView>
           )}
         </div>
+
+        {/* Copy button */}
         <div
           className={classNames('h-32px flex items-center mt-4px', {
             'justify-end': isUserMessage,

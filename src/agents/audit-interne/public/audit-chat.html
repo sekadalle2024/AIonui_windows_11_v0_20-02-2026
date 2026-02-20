@@ -442,10 +442,7 @@
             let contentHtml = '';
             if (isJson) {
                 contentHtml = `
-                    <p>Résultat validé avec succès!</p>
-                    <div class="json-viewer">${JSON.stringify(content, null, 2)}</div>
                     ${renderTablePreview(content)}
-                    <div class="status-badge success">✓ JSON Validé</div>
                 `;
             } else {
                 contentHtml = `<p>${content}</p>`;
@@ -498,37 +495,35 @@
             
             let html = '';
             
-            // Afficher la Table 1 (Entête)
+            // Afficher la Table 1 (Entête) - SANS TITRE
             const table1 = data['Etape mission - Programme'].find(item => item['table 1']);
             if (table1 && table1['table 1']) {
-                html += '<div style="margin-top: 15px;"><h4 style="font-size: 14px; font-weight: 600; margin-bottom: 10px; color: #667eea;">📋 Table 1 - Entête de Mission</h4>';
-                html += '<div class="table-preview"><table>';
+                html += '<div class="table-preview" style="margin-top: 0;"><table>';
                 html += '<thead><tr><th>Champ</th><th>Valeur</th></tr></thead><tbody>';
                 
                 Object.entries(table1['table 1']).forEach(([key, value]) => {
                     html += `<tr><td style="font-weight: 600;">${key}</td><td>${value}</td></tr>`;
                 });
                 
-                html += '</tbody></table></div></div>';
+                html += '</tbody></table></div>';
             }
             
-            // Afficher la Table 2 (Lignes de données)
+            // Afficher la Table 2 (Lignes de données) - SANS TITRE
             const table2 = data['Etape mission - Programme'].find(item => item['table 2']);
             if (table2 && table2['table 2']) {
                 const rows = table2['table 2'];
                 if (rows.length > 0) {
-                    html += '<div style="margin-top: 20px;"><h4 style="font-size: 14px; font-weight: 600; margin-bottom: 10px; color: #667eea;">📊 Table 2 - Programme de Travail (' + rows.length + ' lignes)</h4>';
+                    html += '<div style="margin-top: 20px;"><div class="table-preview"><table>';
                     
                     const headers = Object.keys(rows[0]);
                     
-                    html += '<div class="table-preview"><table>';
                     html += '<thead><tr>';
                     headers.forEach(h => {
                         html += `<th>${h}</th>`;
                     });
                     html += '</tr></thead><tbody>';
                     
-                    // Afficher TOUTES les lignes (pas seulement 5)
+                    // Afficher TOUTES les lignes
                     rows.forEach(row => {
                         html += '<tr>';
                         headers.forEach(h => {

@@ -81,8 +81,8 @@ function btn(label: string, action: string, params?: Record<string, string>): Di
  */
 export function createMainMenuCard(): DingTalkCard {
   return {
-    title: 'AionUi Assistant',
-    text: '### AionUi Assistant\n\nWelcome! Choose an action below:',
+    title: 'E-audit Assistant',
+    text: '### E-audit Assistant\n\nWelcome! Choose an action below:',
     btnOrientation: '1',
     btns: [btn('New Chat', 'session.new'), btn('Agent', 'agent.show'), btn('Status', 'session.status'), btn('Help', 'help.show')],
   };
@@ -171,8 +171,8 @@ export function createSessionStatusCard(session?: { id: string; agentType: Chann
  */
 export function createHelpCard(): DingTalkCard {
   return {
-    title: 'AionUi Assistant Help',
-    text: ['### AionUi Assistant Help', '', 'A remote assistant to interact with AionUi via DingTalk.', '', '**Common Actions:**', '- New Chat - Start a new session', '- Agent - Switch AI agent', '- Status - View current session status', '- Help - Show this help message', '', 'Send a message to chat with the AI assistant.'].join('\n'),
+    title: 'E-audit Assistant Help',
+    text: ['### E-audit Assistant Help', '', 'A remote assistant to interact with E-audit via DingTalk.', '', '**Common Actions:**', '- New Chat - Start a new session', '- Agent - Switch AI agent', '- Status - View current session status', '- Help - Show this help message', '', 'Send a message to chat with the AI assistant.'].join('\n'),
     btnOrientation: '0',
     btns: [btn('Features', 'help.features'), btn('Pairing Guide', 'help.pairing'), btn('Tips', 'help.tips')],
   };
