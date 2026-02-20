@@ -308,7 +308,7 @@ export const ASSISTANT_PRESETS: AssistantPreset[] = [
   {
     id: 'langgraph-notebooklm',
     avatar: '🤖',
-    presetAgentType: 'gemini',
+    presetAgentType: 'notebooklm',
     resourceDir: 'assistant/langgraph-notebooklm',
     ruleFiles: {
       'en-US': 'langgraph-notebooklm.md',
@@ -352,5 +352,23 @@ export const ASSISTANT_PRESETS: AssistantPreset[] = [
       'en-US': ['Generate audit program for cash inventory (20 lines)', 'Create purchase process audit with 15 control points', 'Generate payroll audit program with risk assessment'],
       'zh-CN': ['生成现金盘点审计程序（20 行）', '创建包含 15 个控制点的采购流程审计', '生成包含风险评估的工资审计程序'],
     },
+  },
+  {
+    id: 'n8n-workflow',
+    avatar: '🔄',
+    presetAgentType: 'n8n',
+    nameI18n: {
+      'en-US': 'n8n Workflow',
+      'zh-CN': 'n8n 工作流',
+    },
+    descriptionI18n: {
+      'en-US': 'Execute n8n workflows with structured data processing. Supports complex LLM tasks, table generation, and multi-format responses. Microservice architecture with automatic markdown conversion.',
+      'zh-CN': '执行 n8n 工作流并进行结构化数据处理。支持复杂的 LLM 任务、表格生成和多格式响应。微服务架构，自动转换为 Markdown。',
+    },
+    promptsI18n: {
+      'en-US': ['Generate audit work program for inventory', 'Create process documentation with tables', 'Analyze data and provide structured report'],
+      'zh-CN': ['生成库存审计工作程序', '创建包含表格的流程文档', '分析数据并提供结构化报告'],
+    },
+    ruleFiles: {},
   },
 ];

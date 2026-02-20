@@ -26,6 +26,8 @@ import NanobotChat from './nanobot/NanobotChat';
 import OpenClawChat from './openclaw/OpenClawChat';
 import GeminiChat from './gemini/GeminiChat';
 import AuditInterneChat from './audit-interne/AuditInterneChat';
+import NotebookLMChat from './notebooklm/NotebookLMChat';
+import N8nChat from './n8n/N8nChat';
 import AcpModelSelector from '@/renderer/components/AcpModelSelector';
 import GeminiModelSelector from './gemini/GeminiModelSelector';
 import { useGeminiModelSelection } from './gemini/useGeminiModelSelection';
@@ -117,12 +119,18 @@ const GeminiConversationPanel: React.FC<{ conversation: GeminiConversation; slid
 
   // Check if this is an audit-interne conversation (microservice architecture)
   const isAuditInterne = conversation.isPreset && conversation.presetId === 'audit-interne';
+  
+  // Check if this is a notebooklm conversation (microservice architecture)
+  const isNotebookLM = conversation.isPreset && conversation.presetId === 'langgraph-notebooklm';
+  
+  // Check if this is an n8n conversation (microservice architecture)
+  const isN8n = conversation.isPreset && conversation.presetId === 'n8n-workflow';
 
   const chatLayoutProps = {
     title: conversation.name,
     siderTitle: sliderTitle,
     sider: <ChatSider conversation={conversation} />,
-    headerLeft: isAuditInterne ? null : <GeminiModelSelector selection={modelSelection} />,
+    headerLeft: (isAuditInterne || isNotebookLM || isN8n) ? null : <GeminiModelSelector selection={modelSelection} />,
     headerExtra: <CronJobManager conversationId={conversation.id} />,
     workspaceEnabled,
     backend: 'gemini' as const,
@@ -136,6 +144,10 @@ const GeminiConversationPanel: React.FC<{ conversation: GeminiConversation; slid
     <ChatLayout {...chatLayoutProps} conversationId={conversation.id}>
       {isAuditInterne ? (
         <AuditInterneChat conversation_id={conversation.id} workspace={conversation.extra.workspace} />
+      ) : isNotebookLM ? (
+        <NotebookLMChat conversation_id={conversation.id} />
+      ) : isN8n ? (
+        <N8nChat conversation_id={conversation.id} />
       ) : (
         <GeminiChat conversation_id={conversation.id} workspace={conversation.extra.workspace} modelSelection={modelSelection} />
       )}
