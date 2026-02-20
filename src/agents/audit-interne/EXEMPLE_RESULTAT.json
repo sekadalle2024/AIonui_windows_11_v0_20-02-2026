@@ -1,0 +1,236 @@
+{
+  "Etape mission - Programme": [
+    {
+      "table 1": {
+        "Etape de mission": "Programme de travail",
+        "Norme": "13.6 Programme de travail",
+        "Méthode": "Méthode des contrôles clés par les risques",
+        "Reference": "Programme-001"
+      }
+    },
+    {
+      "table 2": [
+        {
+          "no": 1,
+          "tâches clés": "Effectuer l'inventaire physique de caisse",
+          "Point de controle": "Comptage contradictoire des espèces en présence du caissier et d'un superviseur",
+          "Risque": "Détournement d'espèces, erreur de comptage non détectée, dissimulation d'écarts",
+          "assertion": "Existence, Exhaustivité",
+          "anomalie courantes": "Écarts non justifiés, absence de signatures, inventaires non datés",
+          "contrôle audit": "1. Sélectionner un échantillon de PV d'inventaire. 2. Vérifier la présence de signatures du caissier et du superviseur. 3. Recalculer les montants et rapprocher avec le brouillard de caisse.",
+          "objectif de controle": "S'assurer de l'existence et de l'exactitude des fonds en caisse",
+          "Document": "PV d'inventaire de caisse, Brouillard de caisse, Feuille de comptage"
+        },
+        {
+          "no": 2,
+          "tâches clés": "Rapprocher le solde physique avec le solde théorique",
+          "Point de controle": "Conformité entre le montant compté et le solde du brouillard de caisse",
+          "Risque": "Écarts non détectés, manipulation des enregistrements comptables",
+          "assertion": "Exactitude, Évaluation",
+          "anomalie courantes": "Écarts récurrents, justifications insuffisantes, délais de régularisation",
+          "contrôle audit": "1. Obtenir le brouillard de caisse. 2. Rapprocher le solde physique du PV avec le solde théorique. 3. Analyser les écarts et vérifier les justifications.",
+          "objectif de controle": "Garantir la fiabilité des enregistrements de caisse",
+          "Document": "Brouillard de caisse, PV d'inventaire, Notes de justification d'écarts"
+        },
+        {
+          "no": 3,
+          "tâches clés": "Vérifier le respect du plafond d'encaisse autorisé",
+          "Point de controle": "Solde de caisse en fin de journée inférieur ou égal au plafond fixé par la procédure",
+          "Risque": "Vol ou perte aggravée en cas de sinistre, coût d'opportunité des fonds oisifs",
+          "assertion": "Conformité",
+          "anomalie courantes": "Dépassements fréquents, absence de remise en banque rapide",
+          "contrôle audit": "1. Obtenir la procédure fixant le plafond. 2. Analyser les soldes de fin de journée sur un mois. 3. Identifier les dépassements et vérifier les actions correctives.",
+          "objectif de controle": "Limiter les risques de perte et optimiser la gestion de trésorerie",
+          "Document": "Procédure de trésorerie, Journal de caisse, Bordereaux de remise en banque"
+        },
+        {
+          "no": 4,
+          "tâches clés": "Contrôler la séparation des tâches entre caissier et comptable",
+          "Point de controle": "Le caissier ne doit pas avoir accès aux enregistrements comptables",
+          "Risque": "Manipulation des enregistrements pour masquer un détournement",
+          "assertion": "Séparation des fonctions",
+          "anomalie courantes": "Cumul de fonctions, accès non restreints dans le système",
+          "contrôle audit": "1. Analyser la matrice des habilitations. 2. Vérifier que le caissier n'a pas les droits de comptabilisation. 3. Tester un échantillon d'écritures pour confirmer la séparation.",
+          "objectif de controle": "Prévenir les fraudes par séparation des responsabilités",
+          "Document": "Matrice des habilitations, Description de fonction, Logs du système"
+        },
+        {
+          "no": 5,
+          "tâches clés": "Vérifier la sécurité physique des fonds",
+          "Point de controle": "Fonds conservés dans un coffre-fort fermé avec accès restreint",
+          "Risque": "Vol interne ou externe très élevé",
+          "assertion": "Protection des actifs",
+          "anomalie courantes": "Coffre non fermé, clés non sécurisées, accès non contrôlés",
+          "contrôle audit": "1. Inspection physique du coffre-fort. 2. Vérifier la liste des personnes habilitées. 3. Tester la gestion des clés/codes d'accès.",
+          "objectif de controle": "Protéger les actifs contre le vol",
+          "Document": "Procédure de gestion de caisse, Liste des personnes habilitées, Registre des accès"
+        },
+        {
+          "no": 6,
+          "tâches clés": "Justifier toutes les dépenses de caisse",
+          "Point de controle": "Existence d'une pièce justificative originale, conforme et approuvée pour chaque sortie",
+          "Risque": "Dépenses non autorisées, non professionnelles ou fictives, risque fiscal",
+          "assertion": "Réalité, Autorisation",
+          "anomalie courantes": "Pièces manquantes, photocopies, absence d'approbation",
+          "contrôle audit": "1. Sélectionner un échantillon de dépenses. 2. Vérifier la présence et la conformité des pièces justificatives. 3. S'assurer de l'approbation préalable.",
+          "objectif de controle": "Garantir la légitimité et la traçabilité des dépenses",
+          "Document": "Pièces justificatives (factures, reçus), Brouillard de caisse, Demandes d'autorisation"
+        },
+        {
+          "no": 7,
+          "tâches clés": "Contrôler les remises en banque",
+          "Point de controle": "Respect du délai de remise (ex: J+1) et conformité des bordereaux",
+          "Risque": "Perte ou vol des moyens de paiement, retard de disponibilité des fonds",
+          "assertion": "Célérité, Exhaustivité",
+          "anomalie courantes": "Retards fréquents, bordereaux incomplets, écarts non justifiés",
+          "contrôle audit": "1. Suivre un échantillon de recettes de leur réception à la remise. 2. Calculer les délais. 3. Rapprocher les bordereaux avec les relevés bancaires.",
+          "objectif de controle": "Sécuriser les recettes et optimiser la disponibilité des fonds",
+          "Document": "Bordereaux de remise en banque, Relevés bancaires, Journal de caisse"
+        },
+        {
+          "no": 8,
+          "tâches clés": "Réaliser des contrôles inopinés",
+          "Point de controle": "Existence de PV de contrôles inopinés réalisés par un tiers indépendant",
+          "Risque": "Dissimulation de fraudes ou d'erreurs sur une longue période, manque de dissuasion",
+          "assertion": "Prévention, Détection",
+          "anomalie courantes": "Absence de contrôles, fréquence insuffisante, manque d'indépendance",
+          "contrôle audit": "1. Demander les PV des 12 derniers mois. 2. Vérifier la fréquence (ex: trimestrielle). 3. Analyser le contenu et l'indépendance du contrôleur.",
+          "objectif de controle": "Dissuader les fraudes et détecter les anomalies rapidement",
+          "Document": "PV de contrôle de caisse inopiné, Planning des contrôles"
+        },
+        {
+          "no": 9,
+          "tâches clés": "Gérer l'alimentation de la caisse",
+          "Point de controle": "Alimentation par moyen tracé (chèque, virement) et non par prélèvement sur recettes",
+          "Risque": "Rupture de l'exhaustivité des recettes, perte de la piste d'audit",
+          "assertion": "Exhaustivité, Traçabilité",
+          "anomalie courantes": "Prélèvements sur recettes, alimentations non documentées",
+          "contrôle audit": "1. Analyser les mouvements d'alimentation. 2. S'assurer de l'origine tracée (chèque/virement). 3. Vérifier l'absence de prélèvement sur recettes.",
+          "objectif de controle": "Maintenir l'intégrité de la piste d'audit",
+          "Document": "Demandes d'alimentation, Journal de caisse, Relevés bancaires"
+        },
+        {
+          "no": 10,
+          "tâches clés": "Documenter les opérations de caisse",
+          "Point de controle": "Tenue à jour du brouillard de caisse avec toutes les opérations",
+          "Risque": "Perte de traçabilité, impossibilité de reconstituer les opérations",
+          "assertion": "Exhaustivité, Traçabilité",
+          "anomalie courantes": "Brouillard incomplet, écritures non datées, ratures non paraphées",
+          "contrôle audit": "1. Examiner le brouillard de caisse. 2. Vérifier l'exhaustivité des enregistrements. 3. Tester la traçabilité d'un échantillon d'opérations.",
+          "objectif de controle": "Assurer la traçabilité complète des opérations",
+          "Document": "Brouillard de caisse, Pièces justificatives, Bordereaux"
+        },
+        {
+          "no": 11,
+          "tâches clés": "Vérifier la conservation des pièces justificatives",
+          "Point de controle": "Archivage sécurisé et accessible des pièces pendant la durée légale",
+          "Risque": "Impossibilité de justifier les opérations en cas de contrôle fiscal ou d'audit",
+          "assertion": "Conservation, Conformité légale",
+          "anomalie courantes": "Pièces perdues, archivage désorganisé, durée de conservation non respectée",
+          "contrôle audit": "1. Vérifier l'existence d'une procédure d'archivage. 2. Tester l'accessibilité des pièces anciennes. 3. Vérifier le respect des durées légales.",
+          "objectif de controle": "Garantir la disponibilité des justificatifs pour les contrôles",
+          "Document": "Procédure d'archivage, Registre des archives, Pièces justificatives"
+        },
+        {
+          "no": 12,
+          "tâches clés": "Contrôler les avances de caisse",
+          "Point de controle": "Avances autorisées, justifiées et régularisées dans les délais",
+          "Risque": "Avances non remboursées, détournement déguisé",
+          "assertion": "Réalité, Autorisation, Apurement",
+          "anomalie courantes": "Avances anciennes non régularisées, absence d'autorisation",
+          "contrôle audit": "1. Obtenir la liste des avances en cours. 2. Vérifier les autorisations. 3. Analyser les délais de régularisation.",
+          "objectif de controle": "Prévenir les abus et garantir l'apurement des avances",
+          "Document": "Demandes d'avance, Autorisations, Journal de caisse, Justificatifs d'apurement"
+        },
+        {
+          "no": 13,
+          "tâches clés": "Vérifier la formation du personnel de caisse",
+          "Point de controle": "Personnel formé aux procédures de caisse et aux risques",
+          "Risque": "Erreurs fréquentes, non-respect des procédures, vulnérabilité aux fraudes",
+          "assertion": "Compétence, Conformité",
+          "anomalie courantes": "Absence de formation, procédures non connues",
+          "contrôle audit": "1. Vérifier l'existence d'un plan de formation. 2. Interviewer le personnel. 3. Tester la connaissance des procédures.",
+          "objectif de controle": "Assurer la compétence du personnel",
+          "Document": "Plan de formation, Attestations de formation, Procédures de caisse"
+        },
+        {
+          "no": 14,
+          "tâches clés": "Contrôler les assurances couvrant la caisse",
+          "Point de controle": "Existence d'une assurance vol/incendie couvrant le montant maximum en caisse",
+          "Risque": "Perte financière non couverte en cas de sinistre",
+          "assertion": "Protection des actifs",
+          "anomalie courantes": "Assurance inexistante, montants assurés insuffisants, polices expirées",
+          "contrôle audit": "1. Obtenir les polices d'assurance. 2. Vérifier les montants couverts. 3. S'assurer de la validité des polices.",
+          "objectif de controle": "Transférer le risque de perte",
+          "Document": "Polices d'assurance, Attestations de couverture"
+        },
+        {
+          "no": 15,
+          "tâches clés": "Analyser les écarts d'inventaire récurrents",
+          "Point de controle": "Analyse des causes et mise en place d'actions correctives",
+          "Risque": "Fraude systématique, défaillance du contrôle interne",
+          "assertion": "Détection, Correction",
+          "anomalie courantes": "Écarts non analysés, actions correctives absentes",
+          "contrôle audit": "1. Identifier les écarts récurrents. 2. Vérifier l'analyse des causes. 3. Évaluer l'efficacité des actions correctives.",
+          "objectif de controle": "Améliorer continuellement le dispositif de contrôle",
+          "Document": "PV d'inventaire, Analyses d'écarts, Plans d'action"
+        },
+        {
+          "no": 16,
+          "tâches clés": "Vérifier la traçabilité des modifications dans le système",
+          "Point de controle": "Logs d'audit activés et consultés régulièrement",
+          "Risque": "Modifications non autorisées non détectées",
+          "assertion": "Traçabilité, Intégrité",
+          "anomalie courantes": "Logs désactivés, absence de revue",
+          "contrôle audit": "1. Vérifier l'activation des logs. 2. Examiner un échantillon de modifications. 3. Vérifier la revue périodique des logs.",
+          "objectif de controle": "Détecter les manipulations non autorisées",
+          "Document": "Logs du système, Rapports de revue des logs"
+        },
+        {
+          "no": 17,
+          "tâches clés": "Contrôler les opérations de change",
+          "Point de controle": "Taux de change appliqués conformes et opérations autorisées",
+          "Risque": "Perte de change, fraude sur les taux",
+          "assertion": "Exactitude, Autorisation",
+          "anomalie courantes": "Taux non justifiés, absence d'autorisation",
+          "contrôle audit": "1. Sélectionner un échantillon d'opérations de change. 2. Vérifier les taux appliqués. 3. S'assurer des autorisations.",
+          "objectif de controle": "Garantir l'exactitude et la légitimité des opérations de change",
+          "Document": "Bordereaux de change, Autorisations, Cours de change officiels"
+        },
+        {
+          "no": 18,
+          "tâches clés": "Vérifier la gestion des fonds de roulement",
+          "Point de controle": "Fonds de roulement fixe et justifié",
+          "Risque": "Fonds de roulement excessif ou insuffisant",
+          "assertion": "Optimisation",
+          "anomalie courantes": "Montant non justifié, révision non périodique",
+          "contrôle audit": "1. Obtenir la justification du montant du fonds de roulement. 2. Vérifier la périodicité de révision. 3. Analyser l'adéquation avec les besoins.",
+          "objectif de controle": "Optimiser le niveau de trésorerie",
+          "Document": "Note de fixation du fonds de roulement, Analyses de besoins"
+        },
+        {
+          "no": 19,
+          "tâches clés": "Contrôler les procédures d'urgence",
+          "Point de controle": "Existence de procédures en cas de vol, incendie ou absence du caissier",
+          "Risque": "Désorganisation en cas d'incident, perte de contrôle",
+          "assertion": "Continuité, Résilience",
+          "anomalie courantes": "Procédures inexistantes, non testées",
+          "contrôle audit": "1. Vérifier l'existence de procédures d'urgence. 2. Évaluer leur pertinence. 3. Vérifier les tests périodiques.",
+          "objectif de controle": "Assurer la continuité des opérations",
+          "Document": "Procédures d'urgence, Comptes-rendus de tests"
+        },
+        {
+          "no": 20,
+          "tâches clés": "Évaluer la culture de contrôle interne",
+          "Point de controle": "Sensibilisation du personnel aux risques et aux contrôles",
+          "Risque": "Non-respect des procédures, culture du contournement",
+          "assertion": "Environnement de contrôle",
+          "anomalie courantes": "Absence de sensibilisation, procédures non respectées",
+          "contrôle audit": "1. Interviewer le personnel. 2. Observer les pratiques. 3. Évaluer le tone at the top.",
+          "objectif de controle": "Renforcer la culture de contrôle",
+          "Document": "Entretiens, Observations, Communications de la direction"
+        }
+      ]
+    }
+  ]
+}

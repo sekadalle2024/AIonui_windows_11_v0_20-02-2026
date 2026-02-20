@@ -305,4 +305,26 @@ export const ASSISTANT_PRESETS: AssistantPreset[] = [
       'zh-CN': ['开始一个勇敢战士的史诗奇幻冒险', '创建一个有背景故事和个性的详细角色', '在科幻设定中开始一个互动故事'],
     },
   },
+  {
+    id: 'langgraph-notebooklm',
+    avatar: '🤖',
+    presetAgentType: 'gemini',
+    resourceDir: 'assistant/langgraph-notebooklm',
+    ruleFiles: {
+      'en-US': 'langgraph-notebooklm.md',
+      'zh-CN': 'langgraph-notebooklm.zh-CN.md',
+    },
+    nameI18n: {
+      'en-US': 'LangGraph NotebookLM',
+      'zh-CN': 'LangGraph NotebookLM',
+    },
+    descriptionI18n: {
+      'en-US': 'Advanced NotebookLM assistant with LangGraph V2: fuzzy search, JSON validation, structured responses. Create notebooks, research topics, generate podcasts/videos/reports with natural language.',
+      'zh-CN': '采用 LangGraph V2 的高级 NotebookLM 助手：模糊搜索、JSON 验证、结构化响应。用自然语言创建笔记本、研究主题、生成播客/视频/报告。',
+    },
+    promptsI18n: {
+      'en-US': ['List my notebooks', 'Query notebook "Framework Audit" "programme de travail"', 'Research "quantum computing advances"', 'Generate podcast for my last notebook'],
+      'zh-CN': ['列出我的笔记本', '查询笔记本 "Framework Audit" "programme de travail"', '研究 "量子计算进展"', '为我最后的笔记本生成播客'],
+    },
+  },
 ];

@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NotebookLM Chat - Structured Response</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 90vh;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px 30px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 24px;
+      margin-bottom: 5px;
+    }
+
+    .header p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .chat-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+
+    .message {
+      margin-bottom: 20px;
+      animation: fadeIn 0.3s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .message.user {
+      text-align: right;
+    }
+
+    .message-content {
+      display: inline-block;
+      max-width: 80%;
+      padding: 15px 20px;
+      border-radius: 15px;
+      word-wrap: break-word;
+    }
+
+    .message.user .message-content {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .message.agent .message-content {
+      background: white;
+      color: #333;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      text-align: left;
+    }
+
+    .notebook-info {
+      background: #e3f2fd;
+      border-left: 4px solid #2196f3;
+      padding: 10px 15px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+    }
+
+    .notebook-info strong {
+      color: #1976d2;
+    }
+
+    .match-score {
+      display: inline-block;
+      background: #4caf50;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+      margin-left: 10px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      background: white;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .data-table thead {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .data-table th {
+      padding: 12px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .data-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e0e0e0;
+      font-size: 13px;
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table tbody tr:hover {
+      background: #f5f5f5;
+    }
+
+    .validation-info {
+      background: #fff3cd;
+      border-left: 4px solid #ffc107;
+      padding: 10px 15px;
+      margin-top: 10px;
+      border-radius: 5px;
+      font-size: 13px;
+    }
+
+    .validation-info.error {
+      background: #f8d7da;
+      border-left-color: #dc3545;
+    }
+
+    .input-container {
+      padding: 20px;
+      background: white;
+      border-top: 1px solid #e0e0e0;
+      display: flex;
+      gap: 10px;
+    }
+
+    .input-container input {
+      flex: 1;
+      padding: 15px 20px;
+      border: 2px solid #e0e0e0;
+      border-radius: 25px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .input-container input:focus {
+      border-color: #667eea;
+    }
+
+    .input-container button {
+      padding: 15px 30px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 25px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .input-container button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .input-container button:active {
+      transform: translateY(0);
+    }
+
+    .input-container button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .typing-indicator {
+      display: inline-block;
+      padding: 15px 20px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .typing-indicator span {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #667eea;
+      margin: 0 2px;
+      animation: typing 1.4s infinite;
+    }
+
+    .typing-indicator span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .typing-indicator span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes typing {
+      0%, 60%, 100% { transform: translateY(0); }
+      30% { transform: translateY(-10px); }
+    }
+
+    .quick-actions {
+      padding: 15px 20px;
+      background: #f9f9f9;
+      border-top: 1px solid #e0e0e0;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .quick-action {
+      padding: 8px 15px;
+      background: white;
+      border: 1px solid #e0e0e0;
+      border-radius: 15px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .quick-action:hover {
+      background: #667eea;
+      color: white;
+      border-color: #667eea;
+    }
+
+    .json-view {
+      background: #f5f5f5;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .expand-btn {
+      background: #e0e0e0;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 11px;
+      margin-top: 10px;
+    }
+
+    .expand-btn:hover {
+      background: #d0d0d0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🤖 NotebookLM Chat</h1>
+      <p>Structured Response with Frontend Formatting</p>
+    </div>
+
+    <div class="quick-actions">
+      <div class="quick-action" onclick="sendQuickMessage('list my notebooks')">📚 List Notebooks</div>
+      <div class="quick-action" onclick="sendQuickMessage('create notebook Test')">➕ Create Notebook</div>
+      <div class="quick-action" onclick="sendQuickMessage('help')">❓ Help</div>
+    </div>
+
+    <div class="chat-container" id="chatContainer">
+      <div class="message agent">
+        <div class="message-content">
+          👋 Hello! I'm your NotebookLM assistant with structured responses.<br><br>
+          Try asking me to query a notebook, and I'll return formatted tables!
+        </div>
+      </div>
+    </div>
+
+    <div class="input-container">
+      <input 
+        type="text" 
+        id="messageInput" 
+        placeholder="Type your message..." 
+        onkeypress="handleKeyPress(event)"
+      />
+      <button onclick="sendMessage()" id="sendButton">Send</button>
+    </div>
+  </div>
+
+  <script>
+    const chatContainer = document.getElementById('chatContainer');
+    const messageInput = document.getElementById('messageInput');
+    const sendButton = document.getElementById('sendButton');
+
+    function addMessage(content, isUser = false) {
+      const messageDiv = document.createElement('div');
+      messageDiv.className = `message ${isUser ? 'user' : 'agent'}`;
+      
+      const contentDiv = document.createElement('div');
+      contentDiv.className = 'message-content';
+      
+      if (typeof content === 'string') {
+        contentDiv.innerHTML = content;
+      } else {
+        contentDiv.appendChild(content);
+      }
+      
+      messageDiv.appendChild(contentDiv);
+      chatContainer.appendChild(messageDiv);
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+
+    function addTypingIndicator() {
+      const messageDiv = document.createElement('div');
+      messageDiv.className = 'message agent';
+      messageDiv.id = 'typingIndicator';
+      
+      const indicator = document.createElement('div');
+      indicator.className = 'typing-indicator';
+      indicator.innerHTML = '<span></span><span></span><span></span>';
+      
+      messageDiv.appendChild(indicator);
+      chatContainer.appendChild(messageDiv);
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+
+    function removeTypingIndicator() {
+      const indicator = document.getElementById('typingIndicator');
+      if (indicator) {
+        indicator.remove();
+      }
+    }
+
+    function formatStructuredResponse(response) {
+      const container = document.createElement('div');
+      
+      // Notebook info
+      if (response.notebookTitle) {
+        const notebookInfo = document.createElement('div');
+        notebookInfo.className = 'notebook-info';
+        notebookInfo.innerHTML = `
+          <strong>📚 Notebook:</strong> ${response.notebookTitle}<br>
+          <strong>🆔 ID:</strong> ${response.notebookId}
+          ${response.matchScore ? `<span class="match-score">${(response.matchScore * 100).toFixed(0)}% match</span>` : ''}
+        `;
+        container.appendChild(notebookInfo);
+      }
+
+      // Data table
+      if (response.data && response.dataType === 'table') {
+        const table = document.createElement('table');
+        table.className = 'data-table';
+        
+        // Table header
+        const thead = document.createElement('thead');
+        const headerRow = document.createElement('tr');
+        response.tableMetadata.columns.forEach(col => {
+          const th = document.createElement('th');
+          th.textContent = col;
+          headerRow.appendChild(th);
+        });
+        thead.appendChild(headerRow);
+        table.appendChild(thead);
+        
+        // Table body
+        const tbody = document.createElement('tbody');
+        response.data.forEach(row => {
+          const tr = document.createElement('tr');
+          response.tableMetadata.columns.forEach(col => {
+            const td = document.createElement('td');
+            const value = row[col];
+            td.textContent = value !== null && value !== undefined ? String(value) : '';
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+        table.appendChild(tbody);
+        
+        container.appendChild(table);
+      } else if (response.data) {
+        // Fallback: show JSON
+        const jsonView = document.createElement('div');
+        jsonView.className = 'json-view';
+        jsonView.textContent = JSON.stringify(response.data, null, 2);
+        container.appendChild(jsonView);
+      }
+
+      // Validation warnings
+      if (response.validation && response.validation.warnings.length > 0) {
+        const validationInfo = document.createElement('div');
+        validationInfo.className = 'validation-info';
+        validationInfo.innerHTML = `
+          <strong>⚠️ Warnings:</strong><br>
+          ${response.validation.warnings.map(w => `• ${w}`).join('<br>')}
+        `;
+        container.appendChild(validationInfo);
+      }
+
+      // Validation errors
+      if (response.validation && response.validation.errors.length > 0) {
+        const validationInfo = document.createElement('div');
+        validationInfo.className = 'validation-info error';
+        validationInfo.innerHTML = `
+          <strong>❌ Errors:</strong><br>
+          ${response.validation.errors.map(e => `• ${e}`).join('<br>')}
+        `;
+        container.appendChild(validationInfo);
+      }
+
+      return container;
+    }
+
+    async function sendMessage() {
+      const message = messageInput.value.trim();
+      if (!message) return;
+
+      // Add user message
+      addMessage(message, true);
+      messageInput.value = '';
+      sendButton.disabled = true;
+
+      // Add typing indicator
+      addTypingIndicator();
+
+      try {
+        const response = await fetch('/api/chat', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ 
+            message,
+            structured: true  // Request structured response
+          }),
+        });
+
+        const data = await response.json();
+        removeTypingIndicator();
+
+        if (data.success && data.dataType) {
+          // Structured response
+          const formattedContent = formatStructuredResponse(data);
+          addMessage(formattedContent);
+        } else if (data.success) {
+          // Legacy text response
+          addMessage(data.response || data.data);
+        } else {
+          addMessage(`❌ Error: ${data.error}`);
+        }
+      } catch (error) {
+        removeTypingIndicator();
+        addMessage(`❌ Error: ${error.message}`);
+      } finally {
+        sendButton.disabled = false;
+        messageInput.focus();
+      }
+    }
+
+    function sendQuickMessage(message) {
+      messageInput.value = message;
+      sendMessage();
+    }
+
+    function handleKeyPress(event) {
+      if (event.key === 'Enter') {
+        sendMessage();
+      }
+    }
+
+    // Focus input on load
+    messageInput.focus();
+  </script>
+</body>
+</html>

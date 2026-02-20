@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "notebooklm-mcp": {
+      "command": "C:\\Users\\LEADER\\AppData\\Roaming\\Python\\Python314\\Scripts\\notebooklm-mcp.exe",
+      "disabled": false,
+      "autoApprove": [],
+      "env": {
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  }
+}

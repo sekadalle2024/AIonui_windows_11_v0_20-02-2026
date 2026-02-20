@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Audit Interne - LangGraph</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 1200px;
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .header .badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .main-content {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 300px;
+            background: #f8f9fa;
+            border-right: 1px solid #e0e0e0;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .sidebar h3 {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .chat-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 30px;
+            background: #fafafa;
+        }
+
+        .message {
+            margin-bottom: 20px;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .message-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .message.user .message-icon {
+            background: #667eea;
+        }
+
+        .message.agent .message-icon {
+            background: #764ba2;
+        }
+
+        .message-author {
+            font-weight: 600;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .message-time {
+            font-size: 12px;
+            color: #999;
+            margin-left: auto;
+        }
+
+        .message-content {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            margin-left: 42px;
+        }
+
+        .message.user .message-content {
+            background: #667eea;
+            color: white;
+        }
+
+        .json-viewer {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .status-badge.success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-badge.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-badge.processing {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .loading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px;
+            background: white;
+            border-radius: 12px;
+            margin-left: 42px;
+        }
+
+        .loading-spinner {
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        .table-preview {
+            margin-top: 15px;
+            overflow-x: auto;
+        }
+
+        .table-preview table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        .table-preview th,
+        .table-preview td {
+            padding: 8px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        .table-preview th {
+            background: #f8f9fa;
+            font-weight: 600;
+        }
+
+        .table-preview tr:hover {
+            background: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div style="font-size: 28px;">🔍</div>
+            <div>
+                <h1>Agent Audit Interne</h1>
+                <div style="font-size: 12px; opacity: 0.9;">LangGraph + Gemini 2.0 Flash + Validation Zod</div>
+            </div>
+            <div class="badge">v1.0</div>
+        </div>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <h3>Configuration</h3>
+                
+                <div class="form-group">
+                    <label>Command</label>
+                    <input type="text" id="command" value="Programme de travail" placeholder="Programme de travail">
+                </div>
+
+                <div class="form-group">
+                    <label>Processus</label>
+                    <input type="text" id="processus" value="inventaire de caisse" placeholder="Ex: inventaire de caisse">
+                </div>
+
+                <div class="form-group">
+                    <label>Modèle (colonnes, séparées par virgule)</label>
+                    <textarea id="modele" placeholder="Point de controle, Risque, assertion">Point de controle, Risque, assertion, anomalie courantes, document</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Extension (colonnes additionnelles)</label>
+                    <textarea id="extension" placeholder="objectif de controle, document">objectif de controle</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Directive</label>
+                    <textarea id="directive" placeholder="Instructions spécifiques">Cibler uniquement les operations d'inventaire de caisse en priorite</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Nombre de lignes</label>
+                    <input type="number" id="nbLignes" value="20" min="5" max="50">
+                </div>
+
+                <div class="form-group">
+                    <label>Modèle Gemini</label>
+                    <select id="geminiModel">
+                        <option value="gemini-2.5-flash" selected>Gemini 2.5 Flash (Recommandé)</option>
+                        <option value="gemini-2.0-flash-exp">Gemini 2.0 Flash Exp</option>
+                        <option value="gemini-1.5-flash">Gemini 1.5 Flash</option>
+                        <option value="gemini-1.5-pro">Gemini 1.5 Pro</option>
+                    </select>
+                </div>
+
+                <button class="btn-primary" id="executeBtn">
+                    🚀 Exécuter l'Agent
+                </button>
+
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="statRequests">0</div>
+                        <div class="stat-label">Requêtes</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="statRetries">0</div>
+                        <div class="stat-label">Tentatives</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="statSuccess">0</div>
+                        <div class="stat-label">Succès</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-area">
+                <div class="messages" id="messages">
+                    <div class="message agent">
+                        <div class="message-header">
+                            <div class="message-icon">🤖</div>
+                            <div class="message-author">Agent Audit Interne</div>
+                            <div class="message-time" id="welcomeTime"></div>
+                        </div>
+                        <div class="message-content">
+                            <p>Bienvenue! Je suis votre agent d'audit interne propulsé par LangGraph.</p>
+                            <p style="margin-top: 10px;">Configurez les paramètres dans le panneau de gauche et cliquez sur "Exécuter l'Agent" pour générer un programme de travail d'audit structuré et validé.</p>
+                            <div class="status-badge success">Prêt</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let stats = { requests: 0, retries: 0, success: 0 };
+
+        function updateStats() {
+            document.getElementById('statRequests').textContent = stats.requests;
+            document.getElementById('statRetries').textContent = stats.retries;
+            document.getElementById('statSuccess').textContent = stats.success;
+        }
+
+        function formatTime() {
+            return new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        document.getElementById('welcomeTime').textContent = formatTime();
+
+        function addMessage(type, content, isJson = false) {
+            const messagesDiv = document.getElementById('messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+            
+            const icon = type === 'user' ? '👤' : '🤖';
+            const author = type === 'user' ? 'Vous' : 'Agent Audit Interne';
+            
+            let contentHtml = '';
+            if (isJson) {
+                contentHtml = `
+                    <p>Résultat validé avec succès!</p>
+                    <div class="json-viewer">${JSON.stringify(content, null, 2)}</div>
+                    ${renderTablePreview(content)}
+                    <div class="status-badge success">✓ JSON Validé</div>
+                `;
+            } else {
+                contentHtml = `<p>${content}</p>`;
+            }
+            
+            messageDiv.innerHTML = `
+                <div class="message-header">
+                    <div class="message-icon">${icon}</div>
+                    <div class="message-author">${author}</div>
+                    <div class="message-time">${formatTime()}</div>
+                </div>
+                <div class="message-content">
+                    ${contentHtml}
+                </div>
+            `;
+            
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function addLoadingMessage() {
+            const messagesDiv = document.getElementById('messages');
+            const loadingDiv = document.createElement('div');
+            loadingDiv.className = 'message agent';
+            loadingDiv.id = 'loadingMessage';
+            loadingDiv.innerHTML = `
+                <div class="message-header">
+                    <div class="message-icon">🤖</div>
+                    <div class="message-author">Agent Audit Interne</div>
+                    <div class="message-time">${formatTime()}</div>
+                </div>
+                <div class="loading">
+                    <div class="loading-spinner"></div>
+                    <span>Exécution du workflow LangGraph...</span>
+                </div>
+            `;
+            messagesDiv.appendChild(loadingDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function removeLoadingMessage() {
+            const loadingMsg = document.getElementById('loadingMessage');
+            if (loadingMsg) {
+                loadingMsg.remove();
+            }
+        }
+
+        function renderTablePreview(data) {
+            if (!data['Etape mission - Programme']) return '';
+            
+            let html = '';
+            
+            // Afficher la Table 1 (Entête)
+            const table1 = data['Etape mission - Programme'].find(item => item['table 1']);
+            if (table1 && table1['table 1']) {
+                html += '<div style="margin-top: 15px;"><h4 style="font-size: 14px; font-weight: 600; margin-bottom: 10px; color: #667eea;">📋 Table 1 - Entête de Mission</h4>';
+                html += '<div class="table-preview"><table>';
+                html += '<thead><tr><th>Champ</th><th>Valeur</th></tr></thead><tbody>';
+                
+                Object.entries(table1['table 1']).forEach(([key, value]) => {
+                    html += `<tr><td style="font-weight: 600;">${key}</td><td>${value}</td></tr>`;
+                });
+                
+                html += '</tbody></table></div></div>';
+            }
+            
+            // Afficher la Table 2 (Lignes de données)
+            const table2 = data['Etape mission - Programme'].find(item => item['table 2']);
+            if (table2 && table2['table 2']) {
+                const rows = table2['table 2'];
+                if (rows.length > 0) {
+                    html += '<div style="margin-top: 20px;"><h4 style="font-size: 14px; font-weight: 600; margin-bottom: 10px; color: #667eea;">📊 Table 2 - Programme de Travail (' + rows.length + ' lignes)</h4>';
+                    
+                    const headers = Object.keys(rows[0]);
+                    
+                    html += '<div class="table-preview"><table>';
+                    html += '<thead><tr>';
+                    headers.forEach(h => {
+                        html += `<th>${h}</th>`;
+                    });
+                    html += '</tr></thead><tbody>';
+                    
+                    // Afficher TOUTES les lignes (pas seulement 5)
+                    rows.forEach(row => {
+                        html += '<tr>';
+                        headers.forEach(h => {
+                            const value = row[h] || '';
+                            const displayValue = typeof value === 'string' && value.length > 150 
+                                ? value.substring(0, 150) + '...' 
+                                : value;
+                            html += `<td>${displayValue}</td>`;
+                        });
+                        html += '</tr>';
+                    });
+                    
+                    html += '</tbody></table></div></div>';
+                }
+            }
+            
+            return html;
+        }
+
+        document.getElementById('executeBtn').addEventListener('click', async () => {
+            const command = document.getElementById('command').value;
+            const processus = document.getElementById('processus').value;
+            const modele = document.getElementById('modele').value;
+            const extension = document.getElementById('extension').value;
+            const directive = document.getElementById('directive').value;
+            const nbLignes = document.getElementById('nbLignes').value;
+            const geminiModel = document.getElementById('geminiModel').value;
+
+            if (!processus) {
+                alert('Veuillez spécifier un processus');
+                return;
+            }
+
+            const userMessage = `[Command] = ${command}
+[Processus] = ${processus}
+[Modele] : ${modele}
+[Extension] = ${extension}
+[Directive] = ${directive}
+[Nb de lignes] = ${nbLignes}`;
+
+            addMessage('user', userMessage.replace(/\n/g, '<br>'));
+            addLoadingMessage();
+
+            const executeBtn = document.getElementById('executeBtn');
+            executeBtn.disabled = true;
+            executeBtn.textContent = '⏳ Exécution en cours...';
+
+            stats.requests++;
+            updateStats();
+
+            try {
+                const response = await fetch('http://localhost:3456/api/audit/execute', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ 
+                        userMessage,
+                        model: geminiModel 
+                    }),
+                });
+
+                const result = await response.json();
+
+                removeLoadingMessage();
+
+                if (result.success && result.data) {
+                    stats.success++;
+                    stats.retries += result.retryCount || 0;
+                    updateStats();
+                    addMessage('agent', result.data, true);
+                } else {
+                    addMessage('agent', `❌ Erreur: ${result.error || 'Échec de l\'exécution'}`);
+                }
+            } catch (error) {
+                removeLoadingMessage();
+                addMessage('agent', `❌ Erreur de connexion: ${error.message}`);
+            } finally {
+                executeBtn.disabled = false;
+                executeBtn.textContent = '🚀 Exécuter l\'Agent';
+            }
+        });
+    </script>
+</body>
+</html>
