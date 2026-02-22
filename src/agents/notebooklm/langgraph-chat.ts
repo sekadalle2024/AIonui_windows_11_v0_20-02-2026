@@ -53,10 +53,10 @@ export class NotebookLMChatAgent {
     workflow.addNode('respond', this.generateResponse.bind(this));
 
     // Add edges
-    workflow.addEdge(START, 'understand');
-    workflow.addEdge('understand', 'execute');
-    workflow.addEdge('execute', 'respond');
-    workflow.addEdge('respond', END);
+    workflow.addEdge(START as any, 'understand');
+    workflow.addEdge('understand' as any, 'execute');
+    workflow.addEdge('execute' as any, 'respond');
+    workflow.addEdge('respond' as any, END);
 
     return workflow.compile();
   }

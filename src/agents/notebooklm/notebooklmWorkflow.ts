@@ -50,30 +50,31 @@ export class NotebookLMWorkflow {
   private buildGraph() {
     const workflow = new StateGraph<NotebookLMState>({
       channels: {
-        userMessage: { value: (l: string, r: string) => r || l, default: () => '' },
-        notebooks: { value: (l: any[], r: any[]) => r || l, default: () => [] },
-        selectedNotebook: { value: (l: string | null, r: string | null) => r !== undefined ? r : l, default: () => null },
-        selectedNotebookTitle: { value: (l: string | null, r: string | null) => r !== undefined ? r : l, default: () => null },
-        query: { value: (l: string, r: string) => r || l, default: () => '' },
-        cliResponse: { value: (l: any, r: any) => r || l, default: () => null },
-        jsonStatus: { value: (l: string, r: string) => r || l, default: () => 'invalid' as 'valid' | 'invalid' },
-        validatedJson: { value: (l: any, r: any) => r || l, default: () => null },
-        error: { value: (l: string | null, r: string | null) => r !== undefined ? r : l, default: () => null },
-        model: { value: (l?: string, r?: string) => r || l, default: () => 'gemini-2.5-flash' },
+        userMessage: { value: (l: string, r: string) => r || l, default: (): string => '' },
+        notebooks: { value: (l: any[], r: any[]): any[] => r || l, default: (): any[] => [] },
+        selectedNotebook: { value: (l: string | null, r: string | null): string | null => r !== undefined ? r : l, default: (): null => null },
+        selectedNotebookTitle: { value: (l: string | null, r: string | null): string | null => r !== undefined ? r : l, default: (): null => null },
+        query: { value: (l: string, r: string) => r || l, default: (): string => '' },
+        cliResponse: { value: (l: any, r: any): any => r || l, default: (): null => null },
+        jsonStatus: { value: (l: 'valid' | 'invalid', r: 'valid' | 'invalid'): 'valid' | 'invalid' => r || l, default: (): 'valid' | 'invalid' => 'invalid' },
+        validatedJson: { value: (l: any, r: any): any => r || l, default: (): null => null },
+        error: { value: (l: string | null, r: string | null): string | null => r !== undefined ? r : l, default: (): null => null },
+        model: { value: (l?: string, r?: string) => r || l, default: (): string => 'gemini-2.5-flash' },
       },
     });
 
+    // @ts-ignore - Excessive stack depth comparing types (LangGraph internal typing issue)
     workflow.addNode('query_analyst', this.queryAnalyst.bind(this));
     workflow.addNode('cli_executor', this.cliExecutor.bind(this));
     workflow.addNode('validator', this.validator.bind(this));
 
-    workflow.addEdge(START as any, 'query_analyst');
+    workflow.addEdge(START as any, 'query_analyst' as any);
     workflow.addConditionalEdges('query_analyst' as any, this.shouldExecuteCLI.bind(this), {
       execute: 'cli_executor' as any,
-      skip: END,
+      skip: END as any,
     });
-    workflow.addEdge('cli_executor' as any, 'validator');
-    workflow.addEdge('validator' as any, END);
+    workflow.addEdge('cli_executor' as any, 'validator' as any);
+    workflow.addEdge('validator' as any, END as any);
 
     return workflow.compile();
   }

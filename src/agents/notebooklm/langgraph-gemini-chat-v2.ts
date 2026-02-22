@@ -79,9 +79,9 @@ export class NotebookLMGeminiChatAgentV2 {
     workflow.addNode('respond', this.generateResponse.bind(this));
 
     // Add edges
-    workflow.addEdge(START as any, 'understand');
-    workflow.addEdge('understand' as any, 'execute');
-    workflow.addEdge('execute' as any, 'respond');
+    workflow.addEdge(START, 'understand' as any);
+    workflow.addEdge('understand' as any, 'execute' as any);
+    workflow.addEdge('execute' as any, 'respond' as any);
     workflow.addEdge('respond' as any, END);
 
     return workflow.compile();

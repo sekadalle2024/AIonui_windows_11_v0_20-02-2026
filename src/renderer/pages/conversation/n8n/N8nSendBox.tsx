@@ -11,6 +11,7 @@ import { Message } from '@arco-design/web-react';
 import React, { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { parseN8nResponse } from '@/agents/n8n/n8nResponseParser';
+import type { TMessage } from '@/common/chatLib';
 
 const BACKEND_URL = 'http://localhost:3458/api/n8n/execute';
 
@@ -57,21 +58,35 @@ const N8nSendBox: React.FC<{
 
       // Add user message
       const userMsgId = uuid();
-      addOrUpdateMessage(conversation_id, {
-        id: userMsgId,
-        role: 'user',
-        content,
-        createTime: Date.now(),
-      });
+      addOrUpdateMessage(
+        {
+          id: userMsgId,
+          type: 'text',
+          position: 'right',
+          conversation_id,
+          content: {
+            content,
+          },
+          createdAt: Date.now(),
+        } as TMessage,
+        true
+      );
 
       // Add assistant message placeholder
       const assistantMsgId = uuid();
-      addOrUpdateMessage(conversation_id, {
-        id: assistantMsgId,
-        role: 'assistant',
-        content: '⏳ Exécution du workflow n8n...\n\n*Cela peut prendre plusieurs minutes pour les tâches complexes.*',
-        createTime: Date.now(),
-      });
+      addOrUpdateMessage(
+        {
+          id: assistantMsgId,
+          type: 'text',
+          position: 'left',
+          conversation_id,
+          content: {
+            content: '⏳ Exécution du workflow n8n...\n\n*Cela peut prendre plusieurs minutes pour les tâches complexes.*',
+          },
+          createdAt: Date.now(),
+        } as TMessage,
+        true
+      );
 
       try {
         // Call backend
@@ -81,12 +96,16 @@ const N8nSendBox: React.FC<{
         const markdown = parseN8nResponse(responseData);
 
         // Update assistant message
-        addOrUpdateMessage(conversation_id, {
+        addOrUpdateMessage({
           id: assistantMsgId,
-          role: 'assistant',
-          content: markdown,
-          createTime: Date.now(),
-        });
+          type: 'text',
+          position: 'left',
+          conversation_id,
+          content: {
+            content: markdown,
+          },
+          createdAt: Date.now(),
+        } as TMessage);
       } catch (error) {
         // Update with error message
         const errorMessage = error instanceof Error ? error.message : 'Erreur inconnue';
@@ -98,12 +117,16 @@ const N8nSendBox: React.FC<{
           troubleshooting = `\n\n**Vérifications:**\n1. Le serveur n8n backend est-il démarré sur http://localhost:3458 ?\n2. Le workflow n8n est-il actif ?\n3. L'endpoint n8n est-il accessible ?`;
         }
 
-        addOrUpdateMessage(conversation_id, {
+        addOrUpdateMessage({
           id: assistantMsgId,
-          role: 'assistant',
-          content: `❌ Erreur: ${errorMessage}${troubleshooting}\n\nAssurez-vous que:\n1. Le serveur n8n backend est démarré sur http://localhost:3458\n2. Le workflow n8n est actif et accessible\n3. L'endpoint n8n répond correctement`,
-          createTime: Date.now(),
-        });
+          type: 'text',
+          position: 'left',
+          conversation_id,
+          content: {
+            content: `❌ Erreur: ${errorMessage}${troubleshooting}\n\nAssurez-vous que:\n1. Le serveur n8n backend est démarré sur http://localhost:3458\n2. Le workflow n8n est actif et accessible\n3. L'endpoint n8n répond correctement`,
+          },
+          createdAt: Date.now(),
+        } as TMessage);
 
         Message.error(t('Failed to execute n8n workflow'));
       } finally {

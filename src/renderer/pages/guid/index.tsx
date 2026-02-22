@@ -947,7 +947,8 @@ const Guid: React.FC = () => {
 
     // 默认情况使用 Gemini，或 Preset 配置为 Gemini
     // Default case uses Gemini, or Preset configured as Gemini
-    if (!selectedAgent || selectedAgent === 'gemini' || (isPreset && finalEffectiveAgentType === 'gemini')) {
+    // Also include microservice presets (audit-interne, notebooklm, n8n) which use Gemini architecture
+    if (!selectedAgent || selectedAgent === 'gemini' || selectedAgent === 'audit-interne' || selectedAgent === 'notebooklm' || selectedAgent === 'n8n' || (isPreset && (finalEffectiveAgentType === 'gemini' || finalEffectiveAgentType === 'audit-interne' || finalEffectiveAgentType === 'notebooklm' || finalEffectiveAgentType === 'n8n'))) {
       // 当没有 currentModel 但选择了 Gemini 时，仍然创建 Gemini 会话
       // 让会话面板的 GeminiSendBox 处理 agent 可用性检查和自动切换
       // When no currentModel but Gemini is selected, still create Gemini conversation

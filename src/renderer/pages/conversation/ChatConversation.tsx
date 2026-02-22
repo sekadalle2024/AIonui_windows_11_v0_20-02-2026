@@ -118,13 +118,13 @@ const GeminiConversationPanel: React.FC<{ conversation: GeminiConversation; slid
   const { info: presetAssistantInfo } = usePresetAssistantInfo(conversation);
 
   // Check if this is an audit-interne conversation (microservice architecture)
-  const isAuditInterne = conversation.isPreset && conversation.presetId === 'audit-interne';
+  const isAuditInterne = conversation.extra?.presetAssistantId === 'audit-interne';
   
   // Check if this is a notebooklm conversation (microservice architecture)
-  const isNotebookLM = conversation.isPreset && conversation.presetId === 'langgraph-notebooklm';
+  const isNotebookLM = conversation.extra?.presetAssistantId === 'langgraph-notebooklm';
   
   // Check if this is an n8n conversation (microservice architecture)
-  const isN8n = conversation.isPreset && conversation.presetId === 'n8n-workflow';
+  const isN8n = conversation.extra?.presetAssistantId === 'n8n-workflow';
 
   const chatLayoutProps = {
     title: conversation.name,

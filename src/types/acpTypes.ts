@@ -55,6 +55,9 @@ export type AcpBackendAll =
   | 'openclaw-gateway' // OpenClaw Gateway WebSocket
   | 'vibe' // Mistral Vibe CLI
   | 'nanobot' // nanobot CLI
+  | 'audit-interne' // Agent Audit Interne LangGraph
+  | 'notebooklm' // NotebookLM Agent
+  | 'n8n' // N8N Workflow Agent
   | 'custom'; // User-configured custom ACP agent
 
 /**
@@ -422,6 +425,30 @@ export const ACP_BACKENDS_ALL: Record<AcpBackendAll, AcpBackendConfig> = {
     id: 'nanobot',
     name: 'Nano Bot',
     cliCommand: 'nanobot',
+    authRequired: false,
+    enabled: true,
+    supportsStreaming: false,
+  },
+  'audit-interne': {
+    id: 'audit-interne',
+    name: 'Audit Interne',
+    cliCommand: undefined,
+    authRequired: false,
+    enabled: true,
+    supportsStreaming: false,
+  },
+  notebooklm: {
+    id: 'notebooklm',
+    name: 'NotebookLM',
+    cliCommand: undefined,
+    authRequired: false,
+    enabled: true,
+    supportsStreaming: false,
+  },
+  n8n: {
+    id: 'n8n',
+    name: 'N8N Workflow',
+    cliCommand: undefined,
     authRequired: false,
     enabled: true,
     supportsStreaming: false,

@@ -4,31 +4,24 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useMemo } from 'react';
-import { useConversationMessages } from '@/renderer/messages/hooks';
-import MessageList from '@/renderer/components/message-list';
+import React from 'react';
+import MessageList from '@renderer/messages/MessageList';
+import { MessageListProvider } from '@renderer/messages/hooks';
+import HOC from '@renderer/utils/HOC';
+import FlexFullContainer from '@renderer/components/FlexFullContainer';
 import NotebookLMSendBox from './NotebookLMSendBox';
 
 const NotebookLMChat: React.FC<{
   conversation_id: string;
 }> = ({ conversation_id }) => {
-  const messages = useConversationMessages(conversation_id);
-
-  const messageList = useMemo(() => {
-    return messages.map((msg) => ({
-      id: msg.id,
-      role: msg.role,
-      content: msg.content,
-      createTime: msg.createTime,
-    }));
-  }, [messages]);
-
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-      <MessageList messages={messageList} />
+    <div className='flex-1 flex flex-col px-20px'>
+      <FlexFullContainer>
+        <MessageList className='flex-1'></MessageList>
+      </FlexFullContainer>
       <NotebookLMSendBox conversation_id={conversation_id} />
     </div>
   );
 };
 
-export default NotebookLMChat;
+export default HOC(MessageListProvider)(NotebookLMChat);

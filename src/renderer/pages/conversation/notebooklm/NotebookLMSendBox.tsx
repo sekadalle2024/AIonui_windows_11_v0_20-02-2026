@@ -10,6 +10,7 @@ import { useAddOrUpdateMessage } from '@/renderer/messages/hooks';
 import { Message } from '@arco-design/web-react';
 import React, { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { TMessage } from '@/common/chatLib';
 
 const BACKEND_URL = 'http://localhost:3457/api/notebooklm/execute';
 const DEFAULT_MODEL = 'gemini-2.5-flash';
@@ -124,21 +125,35 @@ const NotebookLMSendBox: React.FC<{
 
       // Add user message
       const userMsgId = uuid();
-      addOrUpdateMessage(conversation_id, {
-        id: userMsgId,
-        role: 'user',
-        content,
-        createTime: Date.now(),
-      });
+      addOrUpdateMessage(
+        {
+          id: userMsgId,
+          type: 'text',
+          position: 'right',
+          conversation_id,
+          content: {
+            content,
+          },
+          createdAt: Date.now(),
+        } as TMessage,
+        true
+      );
 
       // Add assistant message placeholder
       const assistantMsgId = uuid();
-      addOrUpdateMessage(conversation_id, {
-        id: assistantMsgId,
-        role: 'assistant',
-        content: '⏳ Exécution du workflow NotebookLM (3 nodes)...',
-        createTime: Date.now(),
-      });
+      addOrUpdateMessage(
+        {
+          id: assistantMsgId,
+          type: 'text',
+          position: 'left',
+          conversation_id,
+          content: {
+            content: '⏳ Exécution du workflow NotebookLM (3 nodes)...',
+          },
+          createdAt: Date.now(),
+        } as TMessage,
+        true
+      );
 
       try {
         // Call backend
@@ -148,21 +163,29 @@ const NotebookLMSendBox: React.FC<{
         const markdown = parseNotebookLMResponse(jsonData);
 
         // Update assistant message
-        addOrUpdateMessage(conversation_id, {
+        addOrUpdateMessage({
           id: assistantMsgId,
-          role: 'assistant',
-          content: markdown,
-          createTime: Date.now(),
-        });
+          type: 'text',
+          position: 'left',
+          conversation_id,
+          content: {
+            content: markdown,
+          },
+          createdAt: Date.now(),
+        } as TMessage);
       } catch (error) {
         // Update with error message
         const errorMessage = error instanceof Error ? error.message : 'Erreur inconnue';
-        addOrUpdateMessage(conversation_id, {
+        addOrUpdateMessage({
           id: assistantMsgId,
-          role: 'assistant',
-          content: `❌ Erreur: ${errorMessage}\n\nAssurez-vous que:\n1. Le serveur NotebookLM est démarré sur http://localhost:3457\n2. La CLI NotebookLM est installée et authentifiée`,
-          createTime: Date.now(),
-        });
+          type: 'text',
+          position: 'left',
+          conversation_id,
+          content: {
+            content: `❌ Erreur: ${errorMessage}\n\nAssurez-vous que:\n1. Le serveur NotebookLM est démarré sur http://localhost:3457\n2. La CLI NotebookLM est installée et authentifiée`,
+          },
+          createdAt: Date.now(),
+        } as TMessage);
 
         Message.error(t('Failed to execute NotebookLM workflow'));
       } finally {
@@ -176,7 +199,7 @@ const NotebookLMSendBox: React.FC<{
     <SendBox
       onSend={handleSend}
       disabled={sending}
-      placeholder='Exemples: "liste mes notebooks" | "envoie la requete au notebook \'Framework Audit\' : \'programme de travail\'"'
+      placeholder="Exemples: liste mes notebooks | envoie la requete au notebook Framework Audit : programme de travail"
     />
   );
 };
